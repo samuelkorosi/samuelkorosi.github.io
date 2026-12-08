@@ -92,3 +92,81 @@ themeToggle.addEventListener("click", () => {
 
     updateThemeIcon();
 });
+
+class ExperienceAccordion {
+    constructor(el) {
+        this.el = el;
+        this.summary = el.querySelector('summary');
+        this.content = el.querySelector('.experience-details__content');
+        this.animation = null;
+        this.isClosing = false;
+        this.isExpanding = false;
+
+        this.summary.addEventListener('click', (e) => this.onClick(e));
+    }
+
+    onClick(e) {
+        e.preventDefault();
+        this.el.style.overflow = 'hidden';
+
+        if (this.isClosing || !this.el.open) {
+            this.open();
+        } else if (this.isExpanding || this.el.open) {
+            this.shrink();
+        }
+    }
+
+    shrink() {
+        this.isClosing = true;
+        const startHeight = `${this.el.offsetHeight}px`;
+        const endHeight = `${this.summary.offsetHeight}px`;
+
+        if (this.animation) this.animation.cancel();
+
+        this.animation = this.el.animate(
+            { height: [startHeight, endHeight] },
+            { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+        );
+
+        this.animation.onfinish = () => this.onAnimationFinish(false);
+        this.animation.oncancel = () => (this.isClosing = false);
+    }
+
+    open() {
+        this.el.style.height = `${this.el.offsetHeight}px`;
+        this.el.open = true;
+        window.requestAnimationFrame(() => this.expand());
+    }
+
+    expand() {
+        this.isExpanding = true;
+
+        const contentStyles = window.getComputedStyle(this.content);
+        const marginTop = parseFloat(contentStyles.marginTop) || 0;
+
+        const startHeight = `${this.el.offsetHeight}px`;
+        const endHeight = `${this.summary.offsetHeight + this.content.offsetHeight + marginTop}px`;
+
+        if (this.animation) this.animation.cancel();
+
+        this.animation = this.el.animate(
+            { height: [startHeight, endHeight] },
+            { duration: 350, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+        );
+
+        this.animation.onfinish = () => this.onAnimationFinish(true);
+        this.animation.oncancel = () => (this.isExpanding = false);
+    }
+
+    onAnimationFinish(open) {
+        this.el.open = open;
+        this.animation = null;
+        this.isClosing = false;
+        this.isExpanding = false;
+        this.el.style.height = this.el.style.overflow = '';
+    }
+}
+
+document.querySelectorAll('.experience-details').forEach((el) => {
+    new ExperienceAccordion(el);
+});
