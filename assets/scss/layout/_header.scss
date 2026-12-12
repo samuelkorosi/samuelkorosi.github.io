@@ -189,6 +189,34 @@
     border-color: var(--primary);
 }
 
+.theme-toggle svg {
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+    transform: rotate(15deg) scale(1.08);
+}
+
+.theme-toggle .icon-sun {
+    color: #fbbf24;
+    display: none;
+}
+
+.theme-toggle .icon-moon {
+    color: #6366f1;
+    display: block;
+}
+
+/* Quando data-theme="dark" está ativo no <html> */
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
 @media (max-width: 768px) {
     .header .container {
         height: 60px;
@@ -216,7 +244,8 @@
         padding: 1rem 0;
 
         background: rgba(var(--surface-rgb), 0.98);
-        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(24px) saturate(1.4);
+        backdrop-filter: blur(24px) saturate(1.4);
         border-top: 1px solid rgba(var(--border-blue-rgb), 0.1);
 
         opacity: 0;

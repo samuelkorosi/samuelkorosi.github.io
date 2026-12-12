@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * {
   margin: 0;
   padding: 0;
@@ -268,6 +269,34 @@ p {
   border-color: var(--primary);
 }
 
+.theme-toggle svg {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(15deg) scale(1.08);
+}
+
+.theme-toggle .icon-sun {
+  color: #fbbf24;
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  color: #6366f1;
+  display: block;
+}
+
+/* Quando data-theme="dark" está ativo no <html> */
+[data-theme=dark] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme=dark] .theme-toggle .icon-moon {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .header .container {
     height: 60px;
@@ -286,7 +315,8 @@ p {
     min-height: calc(100vh - 60px);
     padding: 1rem 0;
     background: rgba(var(--surface-rgb), 0.98);
-    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
     border-top: 1px solid rgba(var(--border-blue-rgb), 0.1);
     opacity: 0;
     visibility: hidden;
@@ -488,6 +518,9 @@ p {
   gap: 2rem;
 }
 
+.experience-details {
+  overflow: hidden;
+}
 .experience-details summary {
   display: inline-flex;
   align-items: center;
@@ -496,6 +529,7 @@ p {
   font-size: 0.95rem;
   font-weight: 500;
   list-style: none;
+  user-select: none;
 }
 .experience-details summary::-webkit-details-marker {
   display: none;
@@ -508,6 +542,9 @@ p {
 }
 .experience-details[open] .summary-close {
   display: inline;
+}
+.experience-details[open] .experience-details__content {
+  animation: fadeSlideDown 0.35s ease forwards;
 }
 
 .experience-details__content {
@@ -551,6 +588,16 @@ p {
   background: var(--primary);
 }
 
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .case-card {
   padding: 2rem;
   border: 1px solid var(--border);
@@ -803,6 +850,7 @@ p {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3490196078), 0 1px 2px rgba(0, 0, 0, 0.4);
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 

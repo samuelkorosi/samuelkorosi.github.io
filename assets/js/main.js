@@ -58,18 +58,6 @@ if (savedTheme) {
 
 const themeToggle = document.querySelector(".theme-toggle");
 
-function updateThemeIcon() {
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
-
-    themeToggle.textContent =
-        currentTheme === "dark"
-            ? "☀️"
-            : "🌙";
-}
-
-updateThemeIcon();
-
 themeToggle.addEventListener("click", () => {
 
     const currentTheme =
@@ -89,8 +77,6 @@ themeToggle.addEventListener("click", () => {
         "theme",
         newTheme
     );
-
-    updateThemeIcon();
 });
 
 class ExperienceAccordion {
