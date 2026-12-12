@@ -1,19 +1,69 @@
+// ======================================
+// Mobile Navigation
+// ======================================
 const navToggle = document.getElementById('nav-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
+const navLinks = document.querySelectorAll('.nav a');
 
 navToggle.addEventListener('click', () => {
     mobileMenu.classList.toggle('active');
     navToggle.classList.toggle('active');
 });
 
-document.querySelectorAll('.nav a').forEach(link => {
+navLinks.forEach(link => {
     link.addEventListener('click', () => {
         mobileMenu.classList.remove('active');
         navToggle.classList.remove('active');
     });
 });
 
+// ======================================
+// Scroll Spy (Active Menu Link)
+// ======================================
+const sections = document.querySelectorAll('section[id]');
 
+const setActiveLink = (id) => {
+    navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+    });
+};
+
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                setActiveLink(entry.target.getAttribute('id'));
+            }
+        });
+    },
+    {
+        root: null,
+        rootMargin: '-40% 0px -55% 0px',
+        threshold: 0
+    }
+);
+
+sections.forEach((section) => sectionObserver.observe(section));
+
+window.addEventListener('scroll', () => {
+    // Limpa o destaque se voltar totalmente ao topo (Hero)
+    if (window.scrollY < 100) {
+        navLinks.forEach((link) => link.classList.remove('active'));
+        return;
+    }
+
+    // Garante que "Contato" fique ativo ao chegar no final da página
+    const isAtBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+
+    if (isAtBottom) {
+        setActiveLink('contact');
+    }
+}, { passive: true });
+
+// ======================================
+// Image Modal (Lightbox)
+// ======================================
 const modal = document.getElementById('imageModal');
 const modalImage = document.getElementById('modalImage');
 
@@ -38,47 +88,28 @@ document.addEventListener('keydown', (event) => {
 // ======================================
 // Theme Toggle
 // ======================================
-const savedTheme = localStorage.getItem("theme");
+const savedTheme = localStorage.getItem('theme');
 
 if (savedTheme) {
-    document.documentElement.setAttribute(
-        "data-theme",
-        savedTheme
-    );
+    document.documentElement.setAttribute('data-theme', savedTheme);
 } else {
-    const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-    ).matches;
-
-    document.documentElement.setAttribute(
-        "data-theme",
-        prefersDark ? "dark" : "light"
-    );
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
 }
 
-const themeToggle = document.querySelector(".theme-toggle");
+const themeToggle = document.querySelector('.theme-toggle');
 
-themeToggle.addEventListener("click", () => {
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
-
-    const newTheme =
-        currentTheme === "dark"
-            ? "light"
-            : "dark";
-
-    document.documentElement.setAttribute(
-        "data-theme",
-        newTheme
-    );
-
-    localStorage.setItem(
-        "theme",
-        newTheme
-    );
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
 });
 
+// ======================================
+// Experience Accordion
+// ======================================
 class ExperienceAccordion {
     constructor(el) {
         this.el = el;
