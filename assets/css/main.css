@@ -220,6 +220,44 @@ p {
   transform: scaleX(1);
 }
 
+.nav-divider {
+  display: block;
+  flex-shrink: 0;
+  align-self: center;
+  width: 1px;
+  height: 16px;
+  margin: 0 0.25rem;
+  background-color: color-mix(in srgb, var(--text-secondary) 40%, transparent);
+  list-style: none;
+}
+
+.nav a.nav-lab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+.nav a.nav-lab-link::after {
+  content: none;
+}
+.nav a.nav-lab-link .nav-lab-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.nav a.nav-lab-link:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text-secondary) 30%, transparent);
+  background-color: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.nav a.nav-lab-link:hover .nav-lab-arrow {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
 .header__actions {
   display: flex;
   align-items: center;
@@ -354,16 +392,31 @@ p {
   .nav-toggle {
     display: block;
   }
+  .nav-divider {
+    width: 100%;
+    height: 1px;
+    margin: 0.25rem 0;
+  }
+  .nav a.nav-lab-link {
+    color: var(--text);
+  }
 }
 .footer {
   padding: 1rem 0;
   border-top: 1px solid var(--border);
 }
 
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
 .footer p {
   color: var(--text-secondary);
   font-size: 0.8rem;
-  text-align: center;
+  text-align: left;
 }
 .footer p.footer-mobile {
   display: none;
@@ -372,7 +425,40 @@ p {
   display: block;
 }
 
+.footer__lab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.footer__lab svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.footer__lab:hover {
+  color: var(--text);
+}
+.footer__lab:hover svg {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
 @media (max-width: 768px) {
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer p {
+    text-align: center;
+  }
   .footer .sep {
     display: none;
   }
@@ -720,6 +806,57 @@ p {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+}
+
+.lab-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+  padding: 1.15rem 1.5rem;
+  border: 1px dashed color-mix(in srgb, var(--text-secondary) 35%, transparent);
+  border-radius: 16px;
+  background: rgba(var(--surface-rgb), 0.35);
+}
+.lab-bridge__text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.lab-bridge__text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.lab-bridge__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.lab-bridge__link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+.lab-bridge__link:hover {
+  opacity: 0.85;
+}
+.lab-bridge__link:hover svg {
+  transform: translate(2px, -2px);
+}
+@media (max-width: 768px) {
+  .lab-bridge {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.1rem 1.25rem;
+  }
 }
 
 .skill-card {

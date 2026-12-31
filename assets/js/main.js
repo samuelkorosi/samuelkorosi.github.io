@@ -187,3 +187,6 @@ class ExperienceAccordion {
 document.querySelectorAll('.experience-details').forEach((el) => {
     new ExperienceAccordion(el);
 });
+
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());

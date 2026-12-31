@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eixo Doze Lab - Design & Desenvolvimento por Samuel Korosi</title>
+    <meta name="description"
+        content="Laboratório independente de design e desenvolvimento web por Samuel Korosi. Landing pages leves, responsivas e pensadas para converter.">
+    <meta name="theme-color" content="#141511" id="meta-theme-color">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Eixo Doze Lab - Design & Desenvolvimento por Samuel Korosi">
+    <meta property="og:description"
+        content="Interfaces leves, rápidas e sob medida, sem cara de template. Um projeto por Samuel Korosi.">
+
+    <!-- Favicon SVG inline -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141511'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23fb923c'%3E12%3C/text%3E%3C/svg%3E">
+
+    <!-- Evita flash de tema errado ao carregar -->
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('ed12_theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const isDark = stored ? stored === 'dark' : true;
+                document.documentElement.classList.toggle('dark', isDark);
+                if (stored === 'light' || (!stored && !prefersDark && false)) {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Tipografia: Plus Jakarta Sans + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind Play CDN (para prototipação; em produção pode compilar via CLI/Vite) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        /* Tokens semânticos 60-30-10 ligados ao styles.css */
+                        bg: 'var(--bg)',
+                        surface: 'var(--surface)',
+                        'surface-elevated': 'var(--surface-elevated)',
+                        border: 'var(--border)',
+                        fg: 'var(--fg)',
+                        'fg-muted': 'var(--fg-muted)',
+                        accent: 'var(--accent)',
+                        'accent-hover': 'var(--accent-hover)',
+                        'accent-soft': 'var(--accent-soft)',
+                        'accent-fg': 'var(--accent-fg)',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body class="bg-bg text-fg font-sans antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- Skip link -->
+    <a href="#conteudo"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-accent focus:text-accent-fg focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">
+        Pular para o conteúdo
+    </a>
+
+    <!-- Header único -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+            <div id="header-bar"
+                class="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 rounded-2xl border border-transparent transition-all duration-300">
+                <!-- Assinatura -->
+                <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+                    <span
+                        class="w-9 h-9 rounded-xl bg-surface-elevated border border-border flex items-center justify-center font-mono text-xs font-semibold text-accent group-hover:border-accent transition-colors"
+                        aria-hidden="true">
+                        SK
+                    </span>
+                    <span class="flex flex-col leading-tight">
+                        <span class="font-display font-bold text-sm sm:text-[15px] text-fg tracking-tight">
+                            Eixo Doze <span class="text-accent font-mono text-xs font-medium ml-0.5">Lab</span>
+                        </span>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                            por Samuel Korosi
+                        </span>
+                    </span>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6">
+                    <a href="#projetos" class="text-sm text-fg-muted hover:text-fg transition-colors">Projetos</a>
+                    <a href="#processo" class="text-sm text-fg-muted hover:text-fg transition-colors">Como faço</a>
+                    <a href="#contato" class="text-sm text-fg-muted hover:text-fg transition-colors">Contato</a>
+                    <span class="h-4 w-px bg-border" aria-hidden="true"></span>
+                    <a href="../"
+                        class="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-accent transition-colors">
+                        Carreira Corporativa
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+
+                <!-- Controles -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro"
+                        title="Alternar tema"
+                        class="w-9 h-9 rounded-xl bg-surface border border-border hover:border-accent text-fg-muted hover:text-accent flex items-center justify-center transition-colors">
+                        <!-- Sol (exibido no dark mode) -->
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                            </path>
+                        </svg>
+                        <!-- Lua (exibido no light mode) -->
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+
+                    <button id="menu-open" type="button" aria-label="Abrir menu" aria-expanded="false"
+                        aria-controls="mobile-drawer"
+                        class="md:hidden w-9 h-9 rounded-xl bg-surface border border-border text-fg flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="7" x2="20" y2="7"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="17" x2="20" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Drawer Mobile -->
+    <div id="mobile-drawer" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
+        <div id="drawer-backdrop"
+            class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <aside id="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu mobile"
+            class="absolute top-0 right-0 h-full w-[82%] max-w-xs bg-surface border-l border-border p-6 flex flex-col justify-between translate-x-full transition-transform duration-300">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-border">
+                    <span class="font-display font-bold text-base text-fg">
+                        Eixo Doze <span class="text-accent font-mono text-xs font-medium">Lab</span>
+                    </span>
+                    <button id="menu-close" type="button" aria-label="Fechar menu"
+                        class="w-8 h-8 rounded-lg bg-surface-elevated border border-border text-fg flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <nav aria-label="Navegação mobile" class="flex flex-col gap-2 py-6">
+                    <a href="#projetos"
+                        class="drawer-link px-3 py-2.5 rounded-xl text-fg hover:bg-surface-elevated transition-colors">Projetos</a>
+                    <a href="#processo"
+                        class="drawer-link px-3 py-2.5 rounded-xl text-fg hover:bg-surface-elevated transition-colors">Como
+                        faço</a>
+                    <a href="#contato"
+                        class="drawer-link px-3 py-2.5 rounded-xl text-fg hover:bg-surface-elevated transition-colors">Contato</a>
+                    <div class="my-2 border-t border-border"></div>
+                    <a href="../"
+                        class="drawer-link inline-flex items-center justify-between px-3 py-2.5 rounded-xl text-fg-muted hover:text-accent hover:bg-surface-elevated transition-colors">
+                        <span>Carreira Corporativa</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            </div>
+            <p class="font-mono text-[11px] text-fg-muted">
+                Taubaté/SP · Projetos remotos
+            </p>
+        </aside>
+    </div>
+
+    <main id="conteudo">
+        <!-- Hero -->
+        <section id="inicio" class="relative pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-hidden">
+            <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+            <div class="hero-glow absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[340px] rounded-full pointer-events-none"
+                aria-hidden="true"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <!-- Badge de status -->
+                    <div
+                        class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface border border-border mb-7">
+                        <span class="relative flex h-2 w-2" aria-hidden="true">
+                            <span
+                                class="status-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                        </span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
+                            Web Lab · Design &amp; Desenvolvimento
+                        </span>
+                    </div>
+
+                    <h1
+                        class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-fg mb-6">
+                        Interfaces que se <span class="text-accent">adaptam</span> ao seu negócio, sem cara de
+                        template.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-fg-muted leading-relaxed max-w-2xl mb-10">
+                        Este é o lado experimental do meu trabalho. Projeto e desenvolvo landing pages rápidas,
+                        responsivas e focadas em ação real, combinando direção visual sob medida com código leve.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="#projetos"
+                            class="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-accent-fg font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm sm:text-base">
+                            Ver projetos
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <polyline points="19 12 12 19 5 12"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#contato"
+                            class="inline-flex items-center justify-center gap-2 bg-surface hover:bg-surface-elevated border border-border hover:border-accent text-fg font-medium px-6 py-3.5 rounded-xl transition-colors text-sm sm:text-base">
+                            Tirar uma ideia do papel
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Micro-spec técnica -->
+                <div class="mt-14 pt-6 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-6 font-mono text-xs">
+                    <div>
+                        <span class="block text-fg-muted mb-1">ENTREGA</span>
+                        <span class="text-fg font-medium">Página rápida e leve</span>
+                    </div>
+                    <div>
+                        <span class="block text-fg-muted mb-1">EXPERIÊNCIA</span>
+                        <span class="text-fg font-medium">Do smartphones ao desktop</span>
+                    </div>
+                    <div>
+                        <span class="block text-fg-muted mb-1">VISUAL</span>
+                        <span class="text-fg font-medium">Design sob medida</span>
+                    </div>
+                    <div>
+                        <span class="block text-fg-muted mb-1">CONTATO</span>
+                        <span class="text-fg font-medium">Taubaté/SP · Remoto</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projetos -->
+        <section id="projetos" class="py-20 sm:py-24 border-t border-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent mb-2">
+                            // 01. Experimentos selecionados
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+                            Dois contextos, duas linguagens.
+                        </h2>
+                    </div>
+                    <p class="text-sm text-fg-muted max-w-sm">
+                        Projetos demonstrativos criados para testar paletas, hierarquia e fluxos de conversão distintos.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Case 01: Dra. Ana Costa -->
+                    <article
+                        class="group bg-surface border border-border hover:border-accent rounded-2xl overflow-hidden transition-all duration-300 flex flex-col reveal">
+                        <!-- Preview visual abstrato (troque por <img> quando tiver o print) -->
+                        <!-- <div
+                            class="aspect-[16/10] bg-[#FAF8F5] border-b border-border p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-[#E6EDE8] text-[#25332A] font-mono text-[10px] font-semibold uppercase tracking-wider">
+                                    B2C · Saúde local
+                                </span>
+                                <span class="font-mono text-xs text-[#5A7C66]">01</span>
+                            </div>
+                            <div class="max-w-[85%]">
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-[#5A7C66] font-semibold mb-1.5">
+                                    Odontologia Integrada</p>
+                                <p class="text-2xl sm:text-3xl font-semibold text-[#151D18] leading-tight"
+                                    style="font-family: Georgia, serif;">
+                                    Dra. Ana Costa
+                                </p>
+                                <p class="text-xs text-[#46624F] mt-2">
+                                    Visual claro e acolhedor, FAQ nativo e pré-agendamento direto para o WhatsApp.
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-full bg-[#FAF8F5] border border-[#D0DDD5]"
+                                    title="#FAF8F5"></span>
+                                <span class="w-4 h-4 rounded-full bg-[#5A7C66]" title="#5A7C66"></span>
+                                <span class="w-4 h-4 rounded-full bg-[#25332A]" title="#25332A"></span>
+                            </div>
+                        </div> -->
+
+                        <div class="preview-scroll border-b border-border bg-surface-elevated">
+                            <img src="../assets/img/ana-costa-full.webp" alt="Preview completo do site Dra. Ana Costa"
+                                loading="lazy">
+                        </div>
+
+                        <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6">
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span
+                                        class="px-2.5 py-1 rounded-md bg-surface-elevated border border-border font-mono text-[11px] text-fg-muted">Saúde
+                                        & Clínicas</span>
+                                    <span
+                                        class="px-2.5 py-1 rounded-md bg-surface-elevated border border-border font-mono text-[11px] text-fg-muted">Pré-agendamento</span>
+                                    <span
+                                        class="px-2.5 py-1 rounded-md bg-surface-elevated border border-border font-mono text-[11px] text-fg-muted">Feito
+                                        para celular</span>
+                                </div>
+                                <p class="text-sm text-fg-muted leading-relaxed">
+                                    Página institucional voltada para consultório particular, priorizando acolhimento,
+                                    clareza de tratamentos e redução de atrito até o agendamento.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-border">
+                                <span class="font-mono text-xs text-fg-muted">Demo conceitual</span>
+                                <a href="https://samuelkorosi.github.io/ana-costa-odonto/" target="_blank"
+                                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors">
+                                    Ver detalhes
+                                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case 02: RecrutaPro -->
+                    <article
+                        class="group bg-surface border border-border hover:border-accent rounded-2xl overflow-hidden transition-all duration-300 flex flex-col reveal">
+                        <!-- Preview visual abstrato (troque por <img> quando tiver o print) -->
+                        <!-- <div
+                            class="aspect-[16/10] bg-[#070b14] border-b border-border p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-[#0d1424] border border-slate-700/80 text-cyan-300 font-mono text-[10px] font-semibold uppercase tracking-wider">
+                                    B2B · Executivo
+                                </span>
+                                <span class="font-mono text-xs text-slate-400">02</span>
+                            </div>
+                            <div class="max-w-[85%]">
+                                <p
+                                    class="text-[11px] uppercase tracking-[0.18em] text-cyan-400 font-mono font-medium mb-1.5">
+                                    Headhunting B2B</p>
+                                <p class="font-display text-2xl sm:text-3xl font-bold text-slate-100 leading-tight">
+                                    RecrutaPro
+                                </p>
+                                <p class="text-xs text-slate-400 mt-2">
+                                    Console escuro com shortlist interativa, navegação por teclado e construtor rápido
+                                    de briefing.
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-full bg-[#070b14] border border-slate-700"
+                                    title="#070b14"></span>
+                                <span class="w-4 h-4 rounded-full bg-cyan-400" title="Cyan"></span>
+                                <span class="w-4 h-4 rounded-full bg-emerald-400" title="Emerald"></span>
+                            </div>
+                        </div> -->
+                        <div class="preview-scroll border-b border-border bg-surface-elevated">
+                            <img src="../assets/img/recrutapro-full.webp" alt="Preview completo do site RecrutaPro"
+                                loading="lazy">
+                        </div>
+
+                        <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6">
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span
+                                        class="px-2.5 py-1 rounded-md bg-surface-elevated border border-border font-mono text-[11px] text-fg-muted">Empresas
+                                        & B2B</span>
+                                    <span
+                                        class="px-2.5 py-1 rounded-md bg-surface-elevated border border-border font-mono text-[11px] text-fg-muted">Comparador
+                                        de perfis</span>
+                                    <span
+                                        class="px-2.5 py-1 rounded-md bg-surface-elevated border border-border font-mono text-[11px] text-fg-muted">Foco
+                                        em autoridade</span>
+                                </div>
+                                <p class="text-sm text-fg-muted leading-relaxed">
+                                    Landing page focada em credibilidade corporativa e qualificação de leads, com painel
+                                    de finalistas comparáveis e sistema de temas por CSS variables.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-border">
+                                <span class="font-mono text-xs text-fg-muted">Demo conceitual</span>
+                                <a href="https://samuelkorosi.github.io/recrutapro/" target="_blank"
+                                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors">
+                                    Ver detalhes
+                                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Slot aberto: reforça a ideia de Lab vivo -->
+                    <div
+                        class="lg:col-span-2 border border-dashed border-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface/50 reveal">
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="font-mono text-xs text-accent bg-accent-soft px-2.5 py-1 rounded-md shrink-0 mt-0.5">03</span>
+                            <div>
+                                <h3 class="font-display font-semibold text-fg text-base sm:text-lg">
+                                    Próximo experimento em aberto
+                                </h3>
+                                <p class="text-sm text-fg-muted mt-0.5">
+                                    Quer tirar uma landing page do papel para o seu negócio ou produto?
+                                </p>
+                            </div>
+                        </div>
+                        <a href="#contato"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-fg hover:text-accent border border-border hover:border-accent bg-surface-elevated px-4 py-2.5 rounded-xl transition-colors shrink-0">
+                            Conversar sobre projeto
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Como faço -->
+        <section id="processo" class="py-20 sm:py-24 border-t border-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent mb-2">
+                        // 02. Processo
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+                        Direto ao ponto, do código ao visual.
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-surface border border-border rounded-2xl p-6 sm:p-7 reveal">
+                        <span class="font-mono text-xs text-accent block mb-4">01 / Direção visual</span>
+                        <h3 class="font-display text-lg font-bold text-fg mb-2">Paleta &amp; identidade</h3>
+                        <p class="text-sm text-fg-muted leading-relaxed">
+                            Tipografia, hierarquia e proporção de cores pensadas para o público do negócio, sem
+                            reciclar o mesmo visual azulado para todo mundo.
+                        </p>
+                    </div>
+
+                    <div class="bg-surface border border-border rounded-2xl p-6 sm:p-7 reveal">
+                        <span class="font-mono text-xs text-accent block mb-4">02 / Construção</span>
+                        <h3 class="font-display text-lg font-bold text-fg mb-2">Código limpo e rápido</h3>
+                        <p class="text-sm text-fg-muted leading-relaxed">
+                            Carrega rápido, funciona bem em qualquer tela e é fácil de atualizar quando o seu negócio
+                            crescer.
+                        </p>
+                    </div>
+
+                    <div class="bg-surface border border-border rounded-2xl p-6 sm:p-7 reveal">
+                        <span class="font-mono text-xs text-accent block mb-4">03 / Conversão</span>
+                        <h3 class="font-display text-lg font-bold text-fg mb-2">Foco no próximo clique</h3>
+                        <p class="text-sm text-fg-muted leading-relaxed">
+                            Estrutura desenhada para levar o visitante com clareza até o WhatsApp, formulário ou
+                            demonstração, sem excesso de distrações.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato + Ponte de volta -->
+        <section id="contato" class="py-20 sm:py-28 border-t border-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="bg-surface border border-border rounded-3xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 reveal">
+                    <div class="max-w-xl">
+                        <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent mb-3">
+                            // 03. Contato
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg mb-4">
+                            Tem uma página para criar ou renovar?
+                        </h2>
+                        <p class="text-sm sm:text-base text-fg-muted leading-relaxed">
+                            Manda uma mensagem contando rápido sobre o seu negócio ou ideia. Respondo com uma proposta
+                            clara de escopo e prazo.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                        <!-- Substitua pelo seu e-mail ou link de WhatsApp -->
+                        <a href="mailto:samuel.korosi@gmail.com?subject=Projeto%20Web%20-%20Eixo%20Doze%20Lab"
+                            class="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-accent-fg font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm">
+                            Enviar mensagem
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="../"
+                            class="inline-flex items-center justify-center gap-2 bg-surface-elevated hover:border-accent border border-border text-fg font-medium px-6 py-3.5 rounded-xl transition-colors text-sm">
+                            Ver Carreira Corporativa
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border py-10">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-fg-muted">
+            <div class="flex flex-col gap-1">
+                <span class="font-display font-semibold text-sm text-fg">
+                    Eixo Doze <span class="text-accent font-mono text-xs font-medium">Lab</span>
+                </span>
+                <span>
+                    Um projeto de Samuel Korosi · +10 anos em tecnologia e agilidade.
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="../" class="hover:text-accent transition-colors font-medium">Carreira Corporativa ↗</a>
+                <a href="https://github.com/samuelkorosi" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-fg transition-colors">GitHub</a>
+                <span class="font-mono">© <span id="year">2026</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
